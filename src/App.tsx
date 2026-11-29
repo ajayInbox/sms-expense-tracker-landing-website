@@ -15,7 +15,7 @@ import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 
 export function App() {
-  const [repo, setRepo] = useState<string>(appConfig.githubRepo);
+  const [repo] = useState<string>(appConfig.githubRepo);
   const [release, setRelease] = useState<MobileRelease>(() => createDemoRelease(appConfig.githubRepo));
   const [loading, setLoading] = useState<boolean>(!isPlaceholderRepo(appConfig.githubRepo));
   const [error, setError] = useState<string | null>(null);
@@ -40,10 +40,6 @@ export function App() {
     void loadRelease(repo, false);
   }, [repo, loadRelease]);
 
-  const handleRepoChange = (newRepo: string) => {
-    setRepo(newRepo);
-  };
-
   const primaryAsset = release.primaryAsset;
   const canDirectDownload =
     !isPlaceholderRepo(repo) && !release.noReleasesYet && Boolean(primaryAsset);
@@ -53,10 +49,7 @@ export function App() {
       <div className="ambient-bg" aria-hidden="true" />
       <div className="grid-overlay" aria-hidden="true" />
 
-      <Navbar
-        latestVersion={release.noReleasesYet ? undefined : release.tagName}
-        repo={repo}
-      />
+      <Navbar latestVersion={release.noReleasesYet || release.isDemoData ? undefined : release.tagName} />
 
       <main>
         {/* Hero */}
@@ -66,21 +59,21 @@ export function App() {
               <div className="pill-badge">
                 <ShieldCheck size={15} />
                 <span>
-                  {release.noReleasesYet
-                    ? 'Privacy by Construction · Offline-First Android'
-                    : `Privacy by Construction · Latest ${release.tagName} on GitHub`}
+                  {release.noReleasesYet || release.isDemoData
+                    ? '100% Private · Works Offline on Android'
+                    : `100% Private · Android ${release.tagName} Available`}
                 </span>
               </div>
 
               <h1 className="hero-title">
-                Every bank SMS parsed{' '}
-                <span className="gradient-text">on your phone, never uploaded.</span>
+                Track every UPI, card &amp; bank spend{' '}
+                <span className="gradient-text">automatically and privately.</span>
               </h1>
 
               <p className="hero-subtitle">
-                {appConfig.appName} turns bank, credit card, and UPI SMS alerts into exact
-                expense records using deterministic on-device RE2J parsing. Raw SMS bodies stay
-                exclusively in local Android Room storage.
+                {appConfig.appName} turns your bank, credit card, and UPI alerts into a clear,
+                organized expense tracker—with zero manual typing and zero bank logins. Your
+                messages never leave your phone.
               </p>
 
               <div className="hero-cta-row">
@@ -88,7 +81,7 @@ export function App() {
                   <a href={primaryAsset.browserDownloadUrl} className="btn btn-primary btn-lg">
                     <Download size={18} />
                     <span>
-                      Download APK {release.tagName} ({formatBytes(primaryAsset.size)})
+                      Download for Android ({formatBytes(primaryAsset.size)})
                     </span>
                   </a>
                 ) : (
@@ -96,14 +89,14 @@ export function App() {
                     <Download size={18} />
                     <span>
                       {release.noReleasesYet
-                        ? 'View Release Status'
-                        : `Download Latest App (${release.tagName})`}
+                        ? 'Get Android App'
+                        : `Download App (${release.tagName})`}
                     </span>
                   </a>
                 )}
 
-                <a href="#features" className="btn btn-secondary btn-lg">
-                  <span>Explore Architecture</span>
+                <a href="#how-it-works" className="btn btn-secondary btn-lg">
+                  <span>See How It Works</span>
                   <ArrowRight size={17} />
                 </a>
               </div>
@@ -115,11 +108,11 @@ export function App() {
                 </span>
                 <span className="hero-meta-item">
                   <CheckCircle2 size={15} />
-                  Raw SMS Never Leaves Device
+                  No Bank Passwords Needed
                 </span>
                 <span className="hero-meta-item">
                   <CheckCircle2 size={15} />
-                  Exact Integer Paise Math
+                  Works Completely Offline
                 </span>
               </div>
             </div>
@@ -134,9 +127,7 @@ export function App() {
           release={release}
           loading={loading}
           error={error}
-          repo={repo}
           onRefresh={() => void loadRelease(repo, true)}
-          onChangeRepo={handleRepoChange}
         />
 
         <FaqSection />

@@ -23,10 +23,10 @@ function getRepoFromQueryOrEnv(): string {
 
 export const appConfig: AppConfig = {
   appName: import.meta.env.VITE_APP_NAME?.trim() || 'SMS Expense Tracker',
-  tagline: 'Offline-first Android SMS expense tracker with privacy by construction.',
+  tagline: 'Automatic expense tracking from your bank & UPI alerts—100% private on your phone.',
   githubRepo: getRepoFromQueryOrEnv(),
   preferredAssetMatch: import.meta.env.VITE_ASSET_MATCH?.trim() || '.apk',
-  minAndroidVersion: 'Android 8.0+ (API 26)',
+  minAndroidVersion: 'Android 8.0 or newer',
   supportEmail: 'hello@pulseledger.app',
 };
 

@@ -123,10 +123,10 @@ export function createDemoRelease(repo: string): MobileRelease {
     publishedAt: new Date().toISOString(),
     body: [
       '### Highlights',
-      '- Deterministic on-device RE2J SMS parsing (:parser Kotlin module)',
-      '- Offline-first Room database — raw SMS bodies never leave your phone',
-      '- Exact integer paise accounting with idempotent backend sync',
-      '- Locally masked SmsMasker templates for unrecognized SMS formats',
+      '- Automatic expense logging for UPI, credit card, and bank SMS alerts',
+      '- 100% private on-device storage — your messages never leave your phone',
+      '- Accurate paise-level totals with automatic duplicate detection',
+      '- Clean daily spending summary that works even without internet',
     ].join('\n'),
     htmlUrl: `https://github.com/${safeRepo}/releases`,
     prerelease: false,
@@ -142,14 +142,14 @@ export function createDemoRelease(repo: string): MobileRelease {
 export function createPendingRelease(repo: string): MobileRelease {
   const releasesUrl = `https://github.com/${repo}/releases`;
   return {
-    tagName: 'Pending First Release',
-    name: 'First Signed APK Coming Soon',
+    tagName: 'Coming Soon',
+    name: 'Android App Launching Soon',
     publishedAt: new Date().toISOString(),
     body: [
-      `### Connected to ${repo}`,
-      '- Repository is connected and reachable on GitHub',
-      '- No GitHub Release has been published yet',
-      '- Once your GitHub Actions workflow publishes a signed `.apk` under a release tag (e.g. `v1.0.0`), the download button and release notes will appear here automatically.',
+      '### Almost Ready',
+      '- The first public Android version is being finalized',
+      '- Automatic expense tracking for bank, UPI, and card SMS alerts',
+      '- 100% private and offline on your phone — no bank login required',
     ].join('\n'),
     htmlUrl: releasesUrl,
     prerelease: false,
@@ -277,8 +277,8 @@ export async function fetchLatestMobileRelease(
       const rateLimited = response.status === 403 || response.status === 429;
       throw new Error(
         rateLimited
-          ? 'GitHub API rate limit reached. You can still download directly from GitHub Releases.'
-          : `GitHub returned status ${response.status} for ${repo}.`
+          ? 'Live version check is temporarily busy. You can still download the app directly below.'
+          : 'Unable to fetch the latest version info right now. You can still open the download page directly.'
       );
     }
 

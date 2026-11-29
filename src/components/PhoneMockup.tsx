@@ -98,7 +98,7 @@ export function PhoneMockup() {
 
           <div className="parser-arrow">
             <Sparkles size={14} />
-            <span>Parsed locally on-device</span>
+            <span>Automatically organized on your phone</span>
             <ArrowDown size={14} />
           </div>
 
@@ -113,23 +113,23 @@ export function PhoneMockup() {
 
             <div className="parsed-meta-grid">
               <div>
-                <span className="parsed-meta-label">Payment Method</span>
+                <span className="parsed-meta-label">Paid With</span>
                 <span className="parsed-meta-value">{active.account}</span>
               </div>
               <div>
-                <span className="parsed-meta-label">Post-Tx Balance</span>
+                <span className="parsed-meta-label">Balance After</span>
                 <span className="parsed-meta-value">{active.balance}</span>
               </div>
               <div>
-                <span className="parsed-meta-label">Parser &amp; Storage</span>
+                <span className="parsed-meta-label">Saved Location</span>
                 <span className="parsed-meta-value" style={{ color: 'var(--accent-bright)' }}>
                   <Lock size={11} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-                  RE2J · Room DB
+                  On Your Phone
                 </span>
               </div>
               <div>
-                <span className="parsed-meta-label">Raw SMS Upload</span>
-                <span className="parsed-meta-value mono">Never</span>
+                <span className="parsed-meta-label">Cloud Upload</span>
+                <span className="parsed-meta-value">Never</span>
               </div>
             </div>
           </div>

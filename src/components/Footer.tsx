@@ -1,4 +1,4 @@
-import { Github, WalletCards } from 'lucide-react';
+import { WalletCards } from 'lucide-react';
 import { appConfig, isPlaceholderRepo } from '../config/appConfig';
 
 interface FooterProps {
@@ -23,17 +23,17 @@ export function Footer({ repo }: FooterProps) {
           </span>
           <span>{appConfig.appName}</span>
           <span style={{ color: 'var(--text-muted)', fontWeight: 400, fontSize: '0.85rem' }}>
-            — Offline-first SMS expense tracker
+            — Automatic, private expense tracking
           </span>
         </div>
 
         <div className="footer-links">
-          <a href="#features">Features</a>
-          <a href="#download">Latest Release</a>
-          <a href="#faq">Install Guide</a>
-          <a href={`${githubBase}/releases`} target="_blank" rel="noopener noreferrer">
-            <Github size={14} style={{ verticalAlign: 'middle', marginRight: 5 }} />
-            GitHub Releases
+          <a href="#features">Why it works</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#download">Download</a>
+          <a href="#faq">FAQ</a>
+          <a href={githubBase} target="_blank" rel="noopener noreferrer">
+            Open Source
           </a>
         </div>
       </div>

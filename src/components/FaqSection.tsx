@@ -3,20 +3,24 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const FAQS = [
   {
-    q: 'How does the website always give me the latest mobile app?',
-    a: 'Every time you open this page, it queries the GitHub Releases API for the latest published tag in the mobile repository and surfaces the exact APK package, file size, release notes, and SHA-256 checksum directly from GitHub.',
-  },
-  {
-    q: 'How do I install an APK downloaded from GitHub on Android?',
-    a: 'Tap Download Latest APK, open the downloaded .apk file from your browser or Files app, and if prompted, enable "Allow from this source" for your browser. Once installed, you can turn that toggle right back off.',
-  },
-  {
     q: 'Does the app read my personal messages or OTPs?',
-    a: 'No. The parser checks sender headers and transaction keywords locally on your device, discarding personal conversations and OTP messages without storing or transmitting them.',
+    a: 'No. It only looks at official bank, card, and UPI transaction alerts. Personal chats, delivery updates, and OTP messages are ignored completely and are never saved or uploaded.',
   },
   {
-    q: 'How can I verify that the APK hasn’t been tampered with?',
-    a: 'Each GitHub release asset displays its SHA-256 digest (when provided by GitHub Releases). You can compare the checksum shown in the Download Center against the downloaded file on your device or computer.',
+    q: 'Why isn’t the download through the Google Play Store, and is it safe?',
+    a: 'You can install the official signed Android app (.apk) directly from this website with zero ads or trackers. Because every install comes directly from our verified release, it’s completely safe—and our code is open for anyone to inspect.',
+  },
+  {
+    q: 'How do I install the app on my Android phone?',
+    a: 'Tap "Download for Android", open the downloaded file from your notification shade or Files app, and allow your browser to install apps when Android asks. Once installed, you can turn that permission right back off.',
+  },
+  {
+    q: 'Do I need to link my bank account or share passwords?',
+    a: 'Never. Unlike apps that ask for net-banking logins or account aggregators, SMS Expense Tracker only reads the transaction alerts your bank already sends to your phone.',
+  },
+  {
+    q: 'Does it work without an internet connection?',
+    a: 'Yes! All tracking, categorization, and spending summaries happen directly on your phone. You can use the app 100% offline, even on a flight.',
   },
 ];
 
@@ -27,11 +31,11 @@ export function FaqSection() {
     <section id="faq" className="section">
       <div className="container">
         <div className="section-header">
-          <div className="section-eyebrow">Questions & Install Help</div>
-          <h2 className="section-title">Safe sideloading & privacy answers</h2>
+          <div className="section-eyebrow">Frequently Asked Questions</div>
+          <h2 className="section-title">Everything you need to know</h2>
           <p className="section-desc">
-            Everything you need to know about downloading releases directly from GitHub and running
-            the tracker on Android.
+            Quick answers about privacy, Android installation, and how your expenses stay
+            organized automatically.
           </p>
         </div>
 

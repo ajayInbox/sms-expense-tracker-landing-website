@@ -1,69 +1,69 @@
 import {
-  Database,
-  FileCode2,
+  Calculator,
+  CloudOff,
+  CopyCheck,
+  EyeOff,
   Lock,
-  RefreshCw,
-  Server,
-  ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 
 const FEATURES = [
   {
     icon: Lock,
-    title: 'Raw SMS Stays On-Device',
+    title: 'Your SMS Never Leaves Your Phone',
     description:
-      'Raw SMS bodies (raw_sms_body) live exclusively in Android Room and are never included in sync payloads.',
+      'Every bank alert is read and stored directly on your device. Your personal messages, balances, and OTPs are never sent to any external server.',
   },
   {
-    icon: FileCode2,
-    title: 'Deterministic RE2J Parser',
+    icon: Sparkles,
+    title: 'Zero Manual Entry',
     description:
-      'A pure-Kotlin JVM :parser module executes linear-time RE2J regex rules locally—no flaky heuristics or server-side SMS reading.',
+      'Paid via UPI, debit card, or credit card? Your expense, merchant name, and remaining balance are logged automatically the moment the SMS arrives.',
   },
   {
-    icon: Database,
-    title: 'Exact Integer Paise Math',
+    icon: Calculator,
+    title: 'Accurate Down to the Paise',
     description:
-      'All monetary amounts are stored and synced as integer paise (Long / BIGINT), eliminating floating-point rounding errors.',
+      'Your daily totals, monthly budgets, and account balances always add up cleanly—no rounding slips or missing change.',
   },
   {
-    icon: RefreshCw,
-    title: 'Idempotent Deduplication',
+    icon: CopyCheck,
+    title: 'No Duplicate Entries',
     description:
-      'Client-generated UUIDs and (user_id, sms_fingerprint) uniqueness prevent duplicate expenses across retries and re-scans.',
+      'Smart transaction matching ensures an expense is only counted once, even if you re-scan your inbox or receive follow-up alerts.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Masked Format Reporting',
+    icon: EyeOff,
+    title: 'Ignores OTPs & Personal Chats',
     description:
-      'When an SMS format isn’t recognized, SmsMasker strips numbers and personal tokens locally before sharing an anonymized template.',
+      'Only real bank and payment alerts are tracked. Personal conversations, delivery updates, and one-time passwords are skipped automatically.',
   },
   {
-    icon: Server,
-    title: 'Self-Hostable Sync Backend',
+    icon: CloudOff,
+    title: 'Works Offline, Anywhere',
     description:
-      'Pair the offline-first Android app with the Spring Boot 3 + PostgreSQL 16 backend via Docker Compose for versioned rules and sync.',
+      'Check your spending on a flight or in low-network areas. Everything runs smoothly on your phone with optional backup whenever you choose.',
   },
 ];
 
 const STEPS = [
   {
     step: '01',
-    title: 'Download Signed APK from GitHub',
+    title: 'Install on Your Android Phone',
     description:
-      'Grab the latest signed release package directly from ajayInbox/sms-expense-tracker on GitHub Releases.',
+      'Download the app below and install it in under a minute. No account sign-up or bank password needed.',
   },
   {
     step: '02',
-    title: 'Parse Bank & UPI SMS Locally',
+    title: 'Allow SMS Read Access',
     description:
-      'The on-device :parser module extracts amount, merchant, and account from financial SMS alerts and saves them to Room.',
+      'Grant permission once so the app can spot incoming bank, card, and UPI alerts—while keeping everything strictly on your phone.',
   },
   {
     step: '03',
-    title: 'Optional Encrypted Sync',
+    title: 'See Every Spend Organized',
     description:
-      'Run completely offline on your phone or connect to your Spring Boot + PostgreSQL server to sync structured records and regex updates.',
+      'View your daily spending by merchant, payment method, and category automatically—always accurate and always private.',
   },
 ];
 
@@ -73,11 +73,11 @@ export function FeaturesSection() {
       <section id="features" className="section">
         <div className="container">
           <div className="section-header">
-            <div className="section-eyebrow">Privacy by Construction</div>
-            <h2 className="section-title">Built for accuracy, offline resilience & trust</h2>
+            <div className="section-eyebrow">Why People Switch</div>
+            <h2 className="section-title">Effortless tracking without giving up your privacy</h2>
             <p className="section-desc">
-              A hybrid architecture where sensitive SMS parsing happens strictly on your Android
-              device, paired with an optional self-hosted Spring Boot backend.
+              Most expense trackers either ask for your bank password or upload your text messages
+              to the cloud. We keep everything right where it belongs—on your phone.
             </p>
           </div>
 
@@ -102,10 +102,10 @@ export function FeaturesSection() {
         <div className="container">
           <div className="section-header">
             <div className="section-eyebrow">How It Works</div>
-            <h2 className="section-title">From bank SMS to exact ledger entries</h2>
+            <h2 className="section-title">Ready in 60 seconds, automatic forever</h2>
             <p className="section-desc">
-              Install the signed Android package from GitHub Releases and start tracking expenses
-              in seconds.
+              Once installed, your expenses organize themselves in the background every time you
+              make a payment.
             </p>
           </div>
 
