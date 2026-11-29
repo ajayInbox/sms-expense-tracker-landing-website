@@ -1,4 +1,4 @@
-# PulseLedger — SMS Expense Tracker Landing Website
+# SMS Expense Tracker Landing Website
 
 A React + Vite + TypeScript landing website for your SMS Expense Tracker mobile app, wired directly to **GitHub Releases** so visitors always download the latest signed `.apk` package.
 
