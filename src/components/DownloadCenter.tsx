@@ -18,6 +18,7 @@ import {
   formatReleaseDate,
   MobileRelease,
   ReleaseAsset,
+  sanitizeReleaseNotes,
 } from '../services/githubRelease';
 
 interface DownloadCenterProps {
@@ -28,13 +29,17 @@ interface DownloadCenterProps {
 }
 
 function ReleaseNotesView({ markdown }: { markdown: string }) {
-  const lines = markdown
+  const lines = sanitizeReleaseNotes(markdown)
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter(Boolean);
 
   if (lines.length === 0) {
-    return <p className="release-notes-content">Includes stability and accuracy improvements.</p>;
+    return (
+      <p className="release-notes-content">
+        Includes bug fixes, stability improvements, and performance updates.
+      </p>
+    );
   }
 
   const elements: Array<{ type: 'heading' | 'list' | 'text'; items: string[] }> = [];
@@ -253,7 +258,8 @@ export function DownloadCenter({ release, loading, error, onRefresh }: DownloadC
                       {primary && primary.downloadCount > 0 && (
                         <span>
                           <Download size={15} />
-                          {primary.downloadCount.toLocaleString()} downloads
+                          {primary.downloadCount.toLocaleString()}{' '}
+                          {primary.downloadCount === 1 ? 'download' : 'downloads'}
                         </span>
                       )}
                     </div>
@@ -344,7 +350,7 @@ export function DownloadCenter({ release, loading, error, onRefresh }: DownloadC
                         <div className="variant-sub">
                           {formatBytes(asset.size)}
                           {asset.downloadCount > 0
-                            ? ` · ${asset.downloadCount.toLocaleString()} downloads`
+                            ? ` · ${asset.downloadCount.toLocaleString()} ${asset.downloadCount === 1 ? 'download' : 'downloads'}`
                             : ''}
                         </div>
                       </div>

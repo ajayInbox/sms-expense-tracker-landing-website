@@ -51,6 +51,87 @@ function getCacheKey(repo: string): string {
   return `gh_release_cache_v2:${repo}`;
 }
 
+export function sanitizeReleaseNotes(markdown: string): string {
+  const rawLines = markdown.split(/\r?\n/);
+  const cleanedLines: string[] = [];
+  let skipNewContributors = false;
+
+  for (const rawLine of rawLines) {
+    const trimmed = rawLine.trim();
+    if (!trimmed) continue;
+
+    if (/^#{1,6}\s*new contributors\b/i.test(trimmed)) {
+      skipNewContributors = true;
+      continue;
+    }
+    if (skipNewContributors) {
+      if (/^#{1,6}\s+/.test(trimmed)) {
+        skipNewContributors = false;
+      } else {
+        continue;
+      }
+    }
+
+    // Drop GitHub auto-generated metadata lines
+    if (
+      /^\*{0,2}full changelog\*{0,2}\s*:/i.test(trimmed) ||
+      /made their first contribution/i.test(trimmed) ||
+      /\bby\s+@[\w-]+\s+in\s+https?:\/\/(?:www\.)?github\.com\//i.test(trimmed)
+    ) {
+      continue;
+    }
+
+    const isHeading = /^#{1,6}\s+/.test(trimmed);
+    const isBullet = /^[-*•]\s+/.test(trimmed);
+    const prefix = isHeading
+      ? `${trimmed.match(/^#{1,6}\s+/)?.[0] ?? '### '}`
+      : isBullet
+        ? '- '
+        : '';
+
+    let text = trimmed
+      .replace(/^#{1,6}\s+/, '')
+      .replace(/^[-*•]\s+/, '')
+      // Keep text of markdown links pointing to GitHub
+      .replace(/\[([^\]]+)\]\(https?:\/\/(?:www\.)?github\.com\/[^)]+\)/gi, '$1')
+      // Remove bare GitHub URLs
+      .replace(/\s*\b(?:in|from|via|at|see)\s+https?:\/\/(?:www\.)?github\.com\/\S+/gi, '')
+      .replace(/https?:\/\/(?:www\.)?github\.com\/\S+/gi, '')
+      // Remove @mentions (not email addresses)
+      .replace(/\s*\bby\s+@[\w-]+/gi, '')
+      .replace(/(^|\s)@[\w-]+/g, '$1')
+      // Remove PR / issue numbers like (#42) or #42
+      .replace(/\s*\(\s*#\d+(?:\s*,\s*#\d+)*\s*\)/g, '')
+      .replace(/\b(?:fix|fixes|fixed|close|closes|closed|resolve|resolves|resolved)\s+issues?\s+#\d+(?:\s*,\s*#\d+)*(?:\s+and\s+)?/gi, '')
+      .replace(/\s*#\d+\b/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/[:;,.\-–—]+\s*$/, (match) => (match.trim() === '.' ? '.' : ''))
+      .trim();
+
+    if (!text) continue;
+
+    // Skip empty conventional-commit prefixes left after stripping issue refs
+    if (/^(?:fix|feat|chore|docs|refactor|style|test|perf|ci|build)(?:\([^)]+\))?\s*:?$/i.test(text)) {
+      continue;
+    }
+
+    cleanedLines.push(`${prefix}${text}`);
+  }
+
+  // Drop trailing or empty headings that have no content underneath them
+  const finalLines: string[] = [];
+  for (let i = 0; i < cleanedLines.length; i++) {
+    const line = cleanedLines[i];
+    if (/^#{1,6}\s+/.test(line)) {
+      const next = cleanedLines[i + 1];
+      if (!next || /^#{1,6}\s+/.test(next)) continue;
+    }
+    finalLines.push(line);
+  }
+
+  return finalLines.join('\n');
+}
+
 export function formatBytes(bytes: number): string {
   if (!bytes || bytes <= 0) return '—';
   const units = ['B', 'KB', 'MB', 'GB'];
