@@ -1,6 +1,6 @@
 import {
   Calculator,
-  CloudOff,
+  Cloud,
   CopyCheck,
   EyeOff,
   Lock,
@@ -12,7 +12,7 @@ const FEATURES = [
     icon: Lock,
     title: 'Your SMS Never Leaves Your Phone',
     description:
-      'Every bank alert is read and stored directly on your device. Your personal messages, balances, and OTPs are never sent to any external server.',
+      'Every bank alert is read and parsed directly on your device. Your raw SMS messages, personal chats, and OTPs are never sent to any external server.',
   },
   {
     icon: Sparkles,
@@ -39,10 +39,10 @@ const FEATURES = [
       'Only real bank and payment alerts are tracked. Personal conversations, delivery updates, and one-time passwords are skipped automatically.',
   },
   {
-    icon: CloudOff,
-    title: 'Works Offline, Anywhere',
+    icon: Cloud,
+    title: 'Offline-First with Cloud Sync',
     description:
-      'Check your spending on a flight or in low-network areas. Everything runs smoothly on your phone with optional backup whenever you choose.',
+      'Check your saved spending even in low-network areas. Sign in to securely sync and back up your transactions online.',
   },
 ];
 
@@ -51,13 +51,13 @@ const STEPS = [
     step: '01',
     title: 'Install on Your Android Phone',
     description:
-      'Download the app below and install it in under a minute. No account sign-up or bank password needed.',
+      'Download the app below, install it in under a minute, and sign in—no bank password needed.',
   },
   {
     step: '02',
     title: 'Allow SMS Read Access',
     description:
-      'Grant permission once so the app can spot incoming bank, card, and UPI alerts—while keeping everything strictly on your phone.',
+      'Grant permission once so the app can spot incoming bank, card, and UPI alerts—keeping your raw SMS messages strictly on your phone.',
   },
   {
     step: '03',
@@ -77,7 +77,8 @@ export function FeaturesSection() {
             <h2 className="section-title">Effortless tracking without giving up your privacy</h2>
             <p className="section-desc">
               Most expense trackers either ask for your bank password or upload your text messages
-              to the cloud. We keep everything right where it belongs—on your phone.
+              to the cloud. We parse your SMS directly on your phone and only sync your organized
+              expenses.
             </p>
           </div>
 

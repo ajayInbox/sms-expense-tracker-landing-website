@@ -130,8 +130,8 @@ export function DownloadCenter({ release, loading, error, onRefresh }: DownloadC
           <div className="section-eyebrow">Free Android App</div>
           <h2 className="section-title">Download {appConfig.appName} for your phone</h2>
           <p className="section-desc">
-            Always get the newest official Android release here—free to use, no ads, and no
-            account sign-up required.
+            Always get the newest official Android release here—free to use, no ads, and no bank
+            passwords required.
           </p>
         </div>
 

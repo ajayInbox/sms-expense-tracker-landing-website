@@ -60,7 +60,7 @@ export function App() {
                 <ShieldCheck size={15} />
                 <span>
                   {release.noReleasesYet || release.isDemoData
-                    ? '100% Private · Works Offline on Android'
+                    ? '100% Private · On-Device SMS Parsing'
                     : `100% Private · Android ${release.tagName} Available`}
                 </span>
               </div>
@@ -112,7 +112,7 @@ export function App() {
                 </span>
                 <span className="hero-meta-item">
                   <CheckCircle2 size={15} />
-                  Works Completely Offline
+                  Offline-First with Cloud Sync
                 </span>
               </div>
             </div>

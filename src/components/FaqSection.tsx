@@ -20,7 +20,7 @@ const FAQS = [
   },
   {
     q: 'Does it work without an internet connection?',
-    a: 'Yes! All tracking, categorization, and spending summaries happen directly on your phone. You can use the app 100% offline, even on a flight.',
+    a: 'Core SMS tracking and viewing saved expenses work on your phone even offline, though the app is not fully offline. An internet connection is required for account sign-in and syncing or backing up your transactions online.',
   },
 ];
 

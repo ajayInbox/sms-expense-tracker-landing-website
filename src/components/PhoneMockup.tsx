@@ -121,14 +121,14 @@ export function PhoneMockup() {
                 <span className="parsed-meta-value">{active.balance}</span>
               </div>
               <div>
-                <span className="parsed-meta-label">Saved Location</span>
+                <span className="parsed-meta-label">SMS Parsing</span>
                 <span className="parsed-meta-value" style={{ color: 'var(--accent-bright)' }}>
                   <Lock size={11} style={{ verticalAlign: 'middle', marginRight: 4 }} />
                   On Your Phone
                 </span>
               </div>
               <div>
-                <span className="parsed-meta-label">Cloud Upload</span>
+                <span className="parsed-meta-label">Raw SMS Upload</span>
                 <span className="parsed-meta-value">Never</span>
               </div>
             </div>
