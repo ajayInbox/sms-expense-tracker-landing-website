@@ -8,7 +8,7 @@ const FAQS = [
   },
   {
     q: 'Why isn’t the download through the Google Play Store, and is it safe?',
-    a: 'You can install the official signed Android app (.apk) directly from this website with zero ads or trackers. Because every install comes directly from our verified release, it’s completely safe—and our code is open for anyone to inspect.',
+    a: 'You can install the official signed Android app (.apk) directly from this website with zero ads or trackers. Every build is signed and verified before release, so it’s completely safe to install.',
   },
   {
     q: 'How do I install the app on my Android phone?',

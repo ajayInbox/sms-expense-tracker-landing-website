@@ -1,15 +1,7 @@
 import { WalletCards } from 'lucide-react';
-import { appConfig, isPlaceholderRepo } from '../config/appConfig';
+import { appConfig } from '../config/appConfig';
 
-interface FooterProps {
-  repo: string;
-}
-
-export function Footer({ repo }: FooterProps) {
-  const githubBase = isPlaceholderRepo(repo)
-    ? 'https://github.com'
-    : `https://github.com/${repo}`;
-
+export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -32,9 +24,6 @@ export function Footer({ repo }: FooterProps) {
           <a href="#how-it-works">How it works</a>
           <a href="#download">Download</a>
           <a href="#faq">FAQ</a>
-          <a href={githubBase} target="_blank" rel="noopener noreferrer">
-            Open Source
-          </a>
         </div>
       </div>
     </footer>

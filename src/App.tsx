@@ -133,7 +133,7 @@ export function App() {
         <FaqSection />
       </main>
 
-      <Footer repo={repo} />
+      <Footer />
     </div>
   );
 }

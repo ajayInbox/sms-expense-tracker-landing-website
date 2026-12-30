@@ -301,7 +301,7 @@ export async function fetchLatestMobileRelease(
     };
   } catch (err) {
     const message =
-      err instanceof Error ? err.message : 'Unable to reach GitHub Releases right now.';
+      err instanceof Error ? err.message : 'Unable to check for the latest version right now.';
     return {
       release: {
         ...createDemoRelease(repo),

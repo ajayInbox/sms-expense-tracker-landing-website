@@ -6,7 +6,6 @@ import {
   Clock,
   Copy,
   Download,
-  ExternalLink,
   HardDrive,
   Package,
   RefreshCw,
@@ -142,14 +141,15 @@ export function DownloadCenter({ release, loading, error, onRefresh }: DownloadC
                 <AlertTriangle size={16} />
                 {error}
               </span>
-              <a
-                href={release.fallbackReleasesUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <button
+                type="button"
                 className="icon-btn"
+                onClick={onRefresh}
+                disabled={loading}
               >
-                Open Download Mirror <ExternalLink size={13} />
-              </a>
+                <RefreshCw size={13} className={loading ? 'spin' : undefined} />
+                <span>Try Again</span>
+              </button>
             </div>
           )}
 
@@ -230,18 +230,9 @@ export function DownloadCenter({ release, loading, error, onRefresh }: DownloadC
                         onClick={onRefresh}
                         disabled={loading}
                       >
-                        <RefreshCw size={17} />
+                        <RefreshCw size={17} className={loading ? 'spin' : undefined} />
                         <span>{loading ? 'Checking...' : 'Check Availability'}</span>
                       </button>
-                      <a
-                        href={release.htmlUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-secondary"
-                      >
-                        <span>Release Updates</span>
-                        <ExternalLink size={16} />
-                      </a>
                     </div>
                   </>
                 ) : (
@@ -274,15 +265,15 @@ export function DownloadCenter({ release, loading, error, onRefresh }: DownloadC
                           <span>Download for Android ({release.tagName})</span>
                         </a>
                       ) : (
-                        <a
-                          href={release.fallbackReleasesUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                        <button
+                          type="button"
                           className="btn btn-primary btn-lg"
+                          onClick={onRefresh}
+                          disabled={loading}
                         >
-                          <Download size={18} />
-                          <span>Download App ({release.tagName})</span>
-                        </a>
+                          <RefreshCw size={18} className={loading ? 'spin' : undefined} />
+                          <span>{loading ? 'Checking...' : 'Refresh Download'}</span>
+                        </button>
                       )}
 
                       {primary && (
